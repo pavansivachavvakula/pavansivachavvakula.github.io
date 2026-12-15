@@ -1,86 +1,55 @@
-import { motion } from 'framer-motion';
-import { GitBranch, Loader2, Sparkles } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import { LabSpriteMascot } from './CloudMascots';
 import { SectionHeader } from './SectionHeader';
 
 export function ActiveLabSection() {
   return (
     <section
       id="lab"
-      className="border-t border-slate-200/80 bg-white/55 py-16 sm:py-20 dark:border-slate-800 dark:bg-slate-900/30"
+      className="relative overflow-hidden border-b border-white/12 bg-black py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeader
-          eyebrow="Active Lab"
-          title="Deployment Pipeline"
-          aside={<LabSpriteMascot />}
-        />
+      <div className="mx-auto grid max-w-[1400px] grid-cols-4 gap-x-5 gap-y-10 px-5 sm:px-8 md:grid-cols-12 lg:gap-x-6 lg:px-12">
+        <SectionHeader index="04 / Active Lab" title="In Pipeline" />
 
-        <div className="grid gap-5 lg:grid-cols-3">
-          {portfolioData.labProjects.map((project, idx) => {
-            const isInProgress = project.status === 'In Progress';
+        <div className="relative col-span-4 md:col-span-8 md:col-start-5">
+          {/* Subtle neutral ambient glow behind glass panels */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 h-64 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.04] blur-[100px]"
+          />
 
-            return (
-              <motion.article
+          <div className="relative space-y-4">
+            {portfolioData.labProjects.map((project) => (
+              <article
                 key={project.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.06 }}
-                className="cloud-card flex flex-col justify-between rounded-2xl p-6"
+                className="smoky-glass grid grid-cols-4 gap-x-5 gap-y-3 p-6 sm:p-7 md:grid-cols-8"
               >
-                <div>
-                  <div className="mb-4 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-slate-400">
-                      <GitBranch className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-                      {project.pipelineId}
-                    </span>
-
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${
-                        isInProgress
-                          ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-400/35 dark:bg-emerald-400/15 dark:text-emerald-300'
-                          : 'border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-indigo-400/35 dark:bg-indigo-400/15 dark:text-indigo-300'
-                      }`}
-                    >
-                      {isInProgress ? (
-                        <Loader2
-                          className="h-3 w-3 animate-spin"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <Sparkles className="h-3 w-3" aria-hidden="true" />
-                      )}
-                      {project.status}
+                <div className="col-span-4 md:col-span-5">
+                  <div className="mb-2 flex items-center gap-4">
+                    <span className="type-index">{project.pipelineId}</span>
+                    <span className="type-index text-[#D4D4D4]">
+                      {project.domain}
                     </span>
                   </div>
 
-                  <p className="font-mono text-[11px] font-medium tracking-wider text-sky-700 uppercase dark:text-sky-300">
-                    {project.domain}
-                  </p>
-                  <h3 className="mt-1 text-lg font-bold text-slate-950 dark:text-white">
+                  <h3 className="type-subhead text-lg text-[#F5F5F2]">
                     {project.title}
                   </h3>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    {project.summary}
-                  </p>
+                  <p className="type-prose mt-2 text-sm">{project.summary}</p>
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-200/80 pt-4 dark:border-slate-700/70">
-                  {project.plannedStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] text-slate-700 dark:border-slate-700 dark:bg-slate-900/75 dark:text-slate-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                <div className="col-span-4 flex flex-col items-start justify-between gap-3 md:col-span-3 md:items-end md:text-right">
+                  <span className="type-index text-[#F5F5F2]">
+                    {project.status}
+                  </span>
+
+                  <p className="type-index text-[#737373]">
+                    {project.plannedStack.join(' / ')}
+                  </p>
                 </div>
-              </motion.article>
-            );
-          })}
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,21 +1,12 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import {
-  ArrowUpRight,
-  Check,
-  Cloud,
-  Copy,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-} from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { portfolioData } from '../data/portfolioData';
-import { CourierCloudMascot } from './CloudMascots';
+import { EASE_OUT } from '../motion/tokens';
 
 export function ContactFooter() {
   const { profile } = portfolioData;
   const [copied, setCopied] = useState(false);
+  const reduce = useReducedMotion();
 
   const handleCopyEmail = async () => {
     try {
@@ -37,126 +28,74 @@ export function ContactFooter() {
   };
 
   return (
-    <footer
-      id="contact"
-      className="border-t border-slate-200/80 bg-white/70 py-16 sm:py-20 dark:border-slate-800 dark:bg-[#0b1222]"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <footer id="contact" className="bg-black pt-20 pb-12 sm:pt-28">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-4 gap-x-5 gap-y-12 px-5 sm:px-8 md:grid-cols-12 lg:gap-x-6 lg:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: reduce ? 0 : 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.4 }}
-          className="cloud-card rounded-3xl p-6 sm:p-10"
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: reduce ? 0.2 : 0.22, ease: EASE_OUT }}
+          className="col-span-4 md:col-span-6"
         >
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <div className="flex items-center gap-4">
-                <CourierCloudMascot />
-                <div>
-                  <p className="mb-1.5 font-mono text-xs font-semibold tracking-widest text-sky-600 uppercase dark:text-sky-400">
-                    Contact
-                  </p>
-                  <h2 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
-                    Get in Touch
-                  </h2>
-                </div>
-              </div>
+          <p className="type-index mb-3">06 / Contact</p>
+          <h2 className="type-editorial text-4xl text-[#F5F5F2] sm:text-6xl">
+            Open to internships and collaborative engineering work.
+          </h2>
+        </motion.div>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-                Open to internships and collaborative software projects in Cloud
-                Computing and Artificial Intelligence.
-              </p>
+        <div className="col-span-4 flex flex-col justify-between gap-8 md:col-span-5 md:col-start-8">
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center gap-4">
+              {/* Accent Color Use #2 */}
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="type-index editorial-btn-accent px-5 py-3 font-medium text-black"
+              >
+                {copied ? 'Email Copied' : 'Copy Email'}
+              </button>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 rounded-xl border border-sky-300 bg-sky-50 px-4 py-2.5 font-mono text-xs font-medium text-sky-800 transition-colors hover:bg-sky-100 dark:border-sky-400/45 dark:bg-sky-400/15 dark:text-sky-200 dark:hover:bg-sky-400/25"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                      <span className="text-emerald-700 dark:text-emerald-300">
-                        Copied Email!
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-                      <span>Copy Email</span>
-                    </>
-                  )}
-                </button>
-
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-800 transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-indigo-400/50 dark:hover:text-white"
-                >
-                  <Mail className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-                  <span className="font-mono">{profile.email}</span>
-                </a>
-              </div>
+              <a
+                href={`mailto:${profile.email}`}
+                className="type-index editorial-btn inline-block px-5 py-3"
+              >
+                Send Mail
+              </a>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+            <p className="font-mono text-xs text-[#A3A3A3]">{profile.email}</p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-6 border-t border-white/12 pt-6">
+            <div>
+              <p className="type-index mb-2">GitHub</p>
               <a
                 href={profile.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50/90 p-4 transition-colors hover:border-sky-300 dark:border-slate-700 dark:bg-slate-900/75 dark:hover:border-sky-400/50"
+                className="type-prose editorial-link text-sm text-[#F5F5F2] underline decoration-white/25 underline-offset-4"
               >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
-                    <Github className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-950 dark:text-white">
-                      GitHub
-                    </p>
-                    <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                      @pavansivachavvakula
-                    </p>
-                  </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+                @pavansivachavvakula
               </a>
+            </div>
 
+            <div>
+              <p className="type-index mb-2">LinkedIn</p>
               <a
                 href={profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50/90 p-4 transition-colors hover:border-indigo-300 dark:border-slate-700 dark:bg-slate-900/75 dark:hover:border-indigo-400/50"
+                className="type-prose editorial-link text-sm text-[#F5F5F2] underline decoration-white/25 underline-offset-4"
               >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
-                    <Linkedin className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-950 dark:text-white">
-                      LinkedIn
-                    </p>
-                    <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                      in/pavansivasatyasai
-                    </p>
-                  </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                in/pavansivasatyasai
               </a>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-slate-200 pt-6 font-mono text-xs text-slate-500 sm:flex-row sm:items-center dark:border-slate-800 dark:text-slate-400">
-          <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-            <Cloud className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-            <span>{profile.name}</span>
-          </div>
-
-          <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-            <MapPin className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-            {profile.location}
-          </span>
+        <div className="col-span-4 mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/12 pt-6 sm:flex-row sm:items-center md:col-span-12">
+          <span className="type-index text-[#A3A3A3]">{profile.name}</span>
+          <span className="type-index">{profile.location}</span>
         </div>
       </div>
     </footer>

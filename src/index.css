@@ -1,115 +1,182 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-monument: "Syne", sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 @layer base {
-  html {
-    background-color: #f3f7ff;
-    color: #0f172a;
+  html,
+  body {
+    background-color: #000000;
+    color: #f5f5f2;
     font-family: var(--font-sans);
-    scroll-padding-top: 5.5rem;
-    transition: background-color 280ms ease, color 280ms ease;
+    scroll-padding-top: 5rem;
   }
 
-  html.dark {
-    background-color: #0f172a;
-    color: #e2e8f0;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
+  ::selection {
+    background-color: #f5f5f2;
+    color: #000000;
   }
 }
 
-.sky-hero-surface {
-  background:
-    radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.22), transparent 46%),
-    radial-gradient(circle at 82% 16%, rgba(99, 102, 241, 0.14), transparent 44%),
-    linear-gradient(180deg, #e8f2ff 0%, #f5f9ff 58%, #ffffff 100%);
+@layer components {
+  /* Five characterful typographic styles */
+  .type-monument {
+    font-family: var(--font-monument);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+
+  .type-editorial {
+    font-family: var(--font-editorial);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+
+  .type-subhead {
+    font-family: var(--font-monument);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .type-prose {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.65;
+    color: #a3a3a3;
+  }
+
+  .type-index {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #737373;
+  }
+
+  /* Tactile UI buttons & links with --ease-out and pointer-gated hover */
+  .editorial-btn {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #f5f5f2;
+    transition:
+      color 160ms var(--ease-out),
+      background-color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  .editorial-btn:active {
+    transform: scale(0.97);
+  }
+
+  .editorial-btn-accent {
+    border-radius: 6px;
+    background-color: #e86238;
+    color: #000000;
+    transition:
+      opacity 160ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  .editorial-btn-accent:active {
+    transform: scale(0.97);
+  }
+
+  .editorial-link {
+    transition:
+      color 160ms var(--ease-out),
+      text-decoration-color 160ms var(--ease-out);
+  }
+
+  .smoky-glass {
+    border-radius: 12px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.045) 0%,
+      rgba(255, 255, 255, 0.015) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    transition: border-color 160ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .smoky-glass:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .editorial-btn:hover {
+      border-color: #ffffff;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .editorial-btn-accent:hover {
+      opacity: 0.9;
+    }
+
+    .editorial-link:hover {
+      color: #ffffff;
+      text-decoration-color: #ffffff;
+    }
+  }
 }
 
-html.dark .sky-hero-surface {
-  background:
-    radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.16), transparent 45%),
-    radial-gradient(circle at 82% 20%, rgba(129, 140, 248, 0.18), transparent 45%),
-    linear-gradient(180deg, #101b33 0%, #13203d 55%, #0f172a 100%);
+.hero-title-glow {
+  text-shadow:
+    0 0 42px rgba(255, 255, 255, 0.28),
+    0 0 110px rgba(255, 255, 255, 0.16);
 }
 
-.cloud-card {
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  box-shadow:
-    0 12px 32px -18px rgba(14, 116, 144, 0.18),
-    0 1px 2px rgba(15, 23, 42, 0.04);
-  backdrop-filter: blur(14px);
-  transition:
-    transform 220ms ease,
-    border-color 220ms ease,
-    box-shadow 220ms ease,
-    background-color 220ms ease;
-}
-
-.cloud-card:hover {
-  border-color: rgba(2, 132, 199, 0.38);
-  box-shadow:
-    0 20px 44px -20px rgba(2, 132, 199, 0.24),
-    0 4px 12px -4px rgba(79, 70, 229, 0.08);
-}
-
-html.dark .cloud-card {
-  background: rgba(22, 34, 61, 0.78);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  box-shadow:
-    0 16px 38px -20px rgba(2, 6, 23, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
-html.dark .cloud-card:hover {
-  border-color: rgba(56, 189, 248, 0.42);
-  box-shadow:
-    0 22px 46px -18px rgba(56, 189, 248, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.cloud-blueprint-dots {
-  background-image: radial-gradient(rgba(14, 165, 233, 0.16) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-html.dark .cloud-blueprint-dots {
-  background-image: radial-gradient(rgba(125, 211, 252, 0.13) 1px, transparent 1px);
-  background-size: 28px 28px;
+.hero-head-halo {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.06) 40%,
+    transparent 70%
+  );
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(14, 165, 233, 0.28);
-  border-radius: 9999px;
+  background: #262626;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(14, 165, 233, 0.48);
+  background: #404040;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .editorial-btn:active,
+  .editorial-btn-accent:active {
+    transform: none;
   }
 }

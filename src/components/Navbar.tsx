@@ -1,22 +1,21 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Cloud, Menu, Moon, Sun, X } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { portfolioData } from '../data/portfolioData';
+import { EASE_OUT } from '../motion/tokens';
 
 const NAV_LINKS = [
   { id: 'focus', label: 'Focus' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'lab', label: 'Active Lab' },
+  { id: 'skills', label: 'Stack' },
+  { id: 'certifications', label: 'Credentials' },
+  { id: 'lab', label: 'Lab' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
 export function Navbar() {
-  const { theme, toggleTheme } = useTheme();
   const [activeId, setActiveId] = useState<string>('hero');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const sections = ['hero', ...NAV_LINKS.map((link) => link.id)]
@@ -46,45 +45,38 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl transition-colors dark:border-slate-800/80 dark:bg-[#0f172a]/85">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-white/12 bg-black/85 backdrop-blur-md">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-4 items-center gap-x-5 px-5 py-4 sm:px-8 md:grid-cols-12 lg:gap-x-6 lg:px-12">
         <a
           href="#hero"
-          className="group flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+          className="type-index editorial-link col-span-2 text-[#F5F5F2] md:col-span-4"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-600 transition-colors group-hover:bg-sky-100 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-300">
-            <Cloud className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <div className="flex items-center gap-2 font-mono text-xs sm:text-sm">
-            <span className="font-semibold text-slate-900 dark:text-slate-100">
-              {portfolioData.profile.shortHandle}
-            </span>
-            <span
-              className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]"
-              title="Online"
-            />
-          </div>
+          CHAVVAKULA
         </a>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
+        <nav
+          className="col-span-6 hidden items-center gap-6 md:flex"
+          aria-label="Primary navigation"
+        >
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
             return (
               <a
                 key={link.id}
                 href={`#${link.id}`}
-                className={`relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'text-sky-700 dark:text-sky-300'
-                    : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white'
+                className={`type-index editorial-link relative py-1 ${
+                  isActive ? 'text-[#F5F5F2]' : 'text-[#737373]'
                 }`}
               >
                 {link.label}
                 {isActive && (
                   <motion.span
-                    layoutId="nav-active-pill"
-                    className="absolute inset-0 -z-10 rounded-lg border border-sky-200 bg-sky-50 dark:border-sky-400/30 dark:bg-sky-400/15"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    aria-hidden="true"
+                    initial={{ scaleX: reduce ? 1 : 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: reduce ? 0.16 : 0.2, ease: EASE_OUT }}
+                    style={{ transformOrigin: 'left' }}
+                    className="absolute right-0 bottom-0 left-0 h-px bg-[#F5F5F2]"
                   />
                 )}
               </a>
@@ -92,36 +84,14 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={
-              theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'
-            }
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-medium text-slate-700 shadow-xs transition-colors hover:border-sky-300 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:border-sky-400/40 dark:hover:text-sky-300"
-          >
-            {theme === 'dark' ? (
-              <>
-                <Sun className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
-                <span>Light</span>
-              </>
-            ) : (
-              <>
-                <Moon className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
-                <span>Dark</span>
-              </>
-            )}
-          </button>
-
+        <div className="col-span-2 flex items-center justify-end gap-5 md:col-span-2">
           <a
             href={portfolioData.profile.github}
             target="_blank"
             rel="noreferrer"
-            className="hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-xs font-medium text-slate-700 transition-colors hover:border-sky-300 hover:text-sky-700 sm:inline-flex dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-sky-400/40 dark:hover:text-sky-300"
+            className="type-index editorial-link hidden text-[#A3A3A3] underline decoration-white/25 underline-offset-4 md:inline-block"
           >
             GitHub
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
 
           <button
@@ -129,13 +99,9 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:border-sky-300 md:hidden dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="type-index editorial-btn px-3 py-1.5 md:hidden"
           >
-            {mobileOpen ? (
-              <X className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
-            )}
+            {mobileOpen ? 'Close' : 'Menu'}
           </button>
         </div>
       </div>
@@ -143,39 +109,33 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, y: reduce ? 0 : -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: reduce ? 0 : -4 }}
+            transition={{ duration: 0.18, ease: EASE_OUT }}
             aria-label="Mobile navigation"
-            className="overflow-hidden border-t border-slate-200 bg-white/95 md:hidden dark:border-slate-800 dark:bg-[#0f172a]/95"
+            className="border-t border-white/12 bg-black px-5 py-4 sm:px-8 md:hidden"
           >
-            <div className="flex flex-col gap-1 px-4 py-3">
-              {NAV_LINKS.map((link) => {
-                const isActive = activeId === link.id;
-                return (
-                  <a
-                    key={link.id}
-                    href={`#${link.id}`}
-                    onClick={() => setMobileOpen(false)}
-                    className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'bg-sky-50 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300'
-                        : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/5'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                );
-              })}
+            <div className="grid grid-cols-2 gap-3">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  onClick={() => setMobileOpen(false)}
+                  className={`type-index editorial-link py-2 ${
+                    activeId === link.id ? 'text-[#F5F5F2]' : 'text-[#737373]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              ))}
               <a
                 href={portfolioData.profile.github}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-1 flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="type-index editorial-link col-span-2 border-t border-white/12 pt-3 text-[#F5F5F2]"
               >
-                <span>GitHub Profile</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-sky-500" aria-hidden="true" />
+                GitHub Profile
               </a>
             </div>
           </motion.nav>

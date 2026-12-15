@@ -1,105 +1,123 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Cloud, Cpu, MapPin } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { portfolioData } from '../data/portfolioData';
-import { AskPavanWidget } from './AskPavanWidget';
-import { CloudBackdrop } from './CloudBackdrop';
-import { NimbusHeroMascot } from './CloudMascots';
-import { NeuralCloudCanvas } from './NeuralCloudCanvas';
+import { EASE_OUT } from '../motion/tokens';
 
 export function HeroSection() {
   const { profile } = portfolioData;
-  const [assistantTyping, setAssistantTyping] = useState(true);
+  const reduce = useReducedMotion();
 
   return (
     <section
       id="hero"
-      className="sky-hero-surface relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800"
+      className="relative flex min-h-[calc(100svh-57px)] flex-col justify-end overflow-hidden border-b border-white/12 bg-black"
     >
-      <NeuralCloudCanvas />
-      <CloudBackdrop />
+      {/* Beat 1: Behind-head glow and monumental display title */}
+      <motion.div
+        initial={{ opacity: 0, scale: reduce ? 1 : 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: reduce ? 0.2 : 0.26, ease: EASE_OUT }}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10"
+      >
+        <div className="hero-head-halo absolute top-[6%] left-1/2 h-[360px] w-[360px] -translate-x-1/2 sm:h-[520px] sm:w-[520px] lg:h-[620px] lg:w-[620px]" />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-7"
-          >
-            <div className="mb-5 flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50/90 px-3.5 py-1 font-mono text-xs font-medium text-emerald-800 shadow-xs dark:border-emerald-400/35 dark:bg-emerald-400/15 dark:text-emerald-300">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-                {profile.statusBadge}
-              </span>
+        <div className="mx-auto max-w-[1400px] px-4 pt-[7svh] sm:px-8 sm:pt-[6svh] lg:px-12">
+          <div className="grid grid-cols-4 md:grid-cols-12">
+            <div className="col-span-4 text-center md:col-span-12">
+              <p className="type-monument hero-title-glow select-none text-[clamp(3.75rem,16.5vw,13.75rem)] text-[#F5F5F2]/92">
+                {profile.monumentFirst}
+              </p>
+              <p className="type-monument hero-title-glow select-none text-[clamp(3.75rem,16.5vw,13.75rem)] text-[#F5F5F2]/75">
+                {profile.monumentSecond}
+              </p>
+            </div>
+          </div>
+        </div>
+      </motion.div>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/85 px-3 py-1 font-mono text-xs text-slate-700 shadow-xs dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300">
-                <MapPin className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-                {profile.location}
+      {/* Beat 2: Full-height cutout portrait on pure black */}
+      <motion.div
+        initial={{ opacity: 0, y: reduce ? 0 : 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: reduce ? 0.2 : 0.28,
+          delay: reduce ? 0 : 0.045,
+          ease: EASE_OUT,
+        }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-[78svh] items-end justify-center sm:h-[88svh] lg:h-[94svh]"
+      >
+        <img
+          src={profile.portraitFront}
+          alt={profile.name}
+          className="h-full w-auto max-w-none object-contain object-bottom [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
+        />
+      </motion.div>
+
+      {/* Bottom vignette for foreground legibility */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-44 bg-gradient-to-t from-black via-black/75 to-transparent lg:h-36"
+      />
+
+      {/* Beat 3: Foreground 12-column editorial metadata */}
+      <motion.div
+        initial={{ opacity: 0, y: reduce ? 0 : 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: reduce ? 0.2 : 0.24,
+          delay: reduce ? 0 : 0.1,
+          ease: EASE_OUT,
+        }}
+        className="relative z-30 mx-auto w-full max-w-[1400px] px-5 pb-8 sm:px-8 sm:pb-10 lg:px-12 lg:pb-12"
+      >
+        <div className="grid grid-cols-4 items-end gap-x-5 gap-y-6 md:grid-cols-12 lg:gap-x-6">
+          <div className="col-span-4 md:col-span-4">
+            {/* Accent Color Use #1 */}
+            <div className="mb-3 flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="inline-block h-2 w-2 bg-[#E86238]"
+              />
+              <span className="type-index text-[#E86238]">
+                {profile.availabilityLabel}
               </span>
             </div>
 
-            <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl lg:text-[3.15rem] lg:leading-[1.12] dark:text-white">
+            <h1 className="type-subhead text-xl text-[#F5F5F2] sm:text-2xl">
               {profile.name}
             </h1>
+            <p className="type-editorial mt-1 text-2xl text-[#D4D4D4] italic sm:text-3xl">
+              {profile.focusAreas[0]} &amp; {profile.focusAreas[1]}
+            </p>
+          </div>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50/90 px-3 py-1 font-mono text-xs font-medium text-sky-800 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-200">
-                <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
-                {profile.focusAreas[0]}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50/90 px-3 py-1 font-mono text-xs font-medium text-indigo-800 dark:border-indigo-400/30 dark:bg-indigo-400/15 dark:text-indigo-200">
-                <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-                {profile.focusAreas[1]}
-              </span>
+          <div className="col-span-4 flex flex-col items-start gap-4 md:col-span-4 md:col-start-9 md:items-end md:text-right">
+            <div>
+              <p className="type-index text-[#A3A3A3]">{profile.location}</p>
+              <p className="type-prose mt-1 text-sm text-[#A3A3A3]">
+                B.Tech CST · Lovely Professional University &apos;29
+              </p>
             </div>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg dark:text-slate-300">
-              {profile.summary}
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-5">
               <a
-                href="#lab"
-                className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+                href="#focus"
+                className="type-index editorial-btn inline-block px-4 py-2.5"
               >
-                Active Lab
-                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                Read Profile
               </a>
-
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/90 px-5 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:border-sky-400 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-800/85 dark:text-slate-100 dark:hover:border-sky-400/50 dark:hover:text-sky-300"
-              >
-                Contact
-              </a>
-
               <a
                 href={profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/75 px-4 py-2.5 font-mono text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:border-indigo-400/50 dark:hover:text-indigo-200"
+                className="type-index editorial-link text-[#A3A3A3] underline decoration-white/25 underline-offset-4"
               >
                 LinkedIn
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="space-y-4 lg:col-span-5"
-          >
-            <NimbusHeroMascot isThinking={assistantTyping} />
-            <AskPavanWidget onTypingChange={setAssistantTyping} />
-          </motion.div>
+          </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
