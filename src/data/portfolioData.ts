@@ -80,7 +80,7 @@ export const portfolioData: PortfolioData = {
     summary:
       'Second-year B.Tech Computer Science and Technology student at Lovely Professional University (expected 2029) with a foundation in Python, C, C++, web fundamentals (HTML, CSS, JavaScript), and databases (PostgreSQL, MySQL, MongoDB). Eager to apply problem-solving skills and build practical experience through internships and collaborative software projects.',
     focusAreas: ['Cloud Computing', 'Artificial Intelligence'],
-    portraitFront: '/assets/pavan-portrait.png',
+    portraitFront: `${import.meta.env.BASE_URL}assets/pavan-portrait.png`,
   },
 
   focusTracks: [

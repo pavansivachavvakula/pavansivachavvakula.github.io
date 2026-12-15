@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "pavansivaportfolio"]
   workflow_dispatch:
 
 permissions:
