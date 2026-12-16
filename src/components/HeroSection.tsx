@@ -2,7 +2,8 @@ import { useState, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Check, Copy } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import { EASE_OUT } from '../motion/tokens';
+
+const SMOOTH_EASE = [0.16, 1, 0.3, 1] as const;
 
 const DRIFTING_PETALS = [
   { left: '16%', top: '28%', duration: '11s', delay: '0s', size: 10 },
@@ -41,22 +42,52 @@ export function HeroSection() {
       id="hero"
       className="yozakura-sky-bg relative flex min-h-[calc(100svh-61px)] flex-col justify-between overflow-hidden"
     >
-      {/* Overhanging moonlit sakura branches */}
-      <img
+      {/* Overhanging moonlit sakura branches easing in from corners */}
+      <motion.img
         src={`${import.meta.env.BASE_URL}assets/plates/sakura-left.png`}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 z-10 w-[72vw] max-w-[760px] object-contain object-top-left opacity-95 sm:w-[54vw]"
+        initial={{
+          opacity: 0,
+          x: reduce ? 0 : -18,
+          y: reduce ? 0 : -8,
+          scale: reduce ? 1 : 0.98,
+        }}
+        animate={{ opacity: 0.95, x: 0, y: 0, scale: 1 }}
+        transition={{
+          duration: reduce ? 0.3 : 0.68,
+          delay: reduce ? 0 : 0.12,
+          ease: SMOOTH_EASE,
+        }}
+        className="pointer-events-none absolute top-0 left-0 z-10 w-[72vw] max-w-[760px] object-contain object-top-left sm:w-[54vw]"
       />
-      <img
+      <motion.img
         src={`${import.meta.env.BASE_URL}assets/plates/sakura-right.png`}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 z-10 w-[68vw] max-w-[740px] object-contain object-top-right opacity-95 sm:w-[52vw]"
+        initial={{
+          opacity: 0,
+          x: reduce ? 0 : 18,
+          y: reduce ? 0 : -8,
+          scale: reduce ? 1 : 0.98,
+        }}
+        animate={{ opacity: 0.95, x: 0, y: 0, scale: 1 }}
+        transition={{
+          duration: reduce ? 0.3 : 0.68,
+          delay: reduce ? 0 : 0.12,
+          ease: SMOOTH_EASE,
+        }}
+        className="pointer-events-none absolute top-0 right-0 z-10 w-[68vw] max-w-[740px] object-contain object-top-right sm:w-[52vw]"
       />
 
       {/* Gentle drifting sakura petals */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+      <motion.div
+        aria-hidden="true"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: reduce ? 0 : 0.4 }}
+        className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+      >
         {DRIFTING_PETALS.map((petal, idx) => (
           <svg
             key={idx}
@@ -79,13 +110,21 @@ export function HeroSection() {
             />
           </svg>
         ))}
-      </div>
+      </motion.div>
 
-      {/* Centered portrait plate */}
+      {/* Centered portrait plate rising smoothly */}
       <motion.div
-        initial={{ opacity: 0, y: reduce ? 0 : 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduce ? 0.2 : 0.28, ease: EASE_OUT }}
+        initial={{
+          opacity: 0,
+          y: reduce ? 0 : 22,
+          scale: reduce ? 1 : 0.985,
+        }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{
+          duration: reduce ? 0.3 : 0.72,
+          delay: reduce ? 0 : 0.22,
+          ease: SMOOTH_EASE,
+        }}
         className="pointer-events-none relative z-20 mx-auto mt-10 flex h-[54svh] items-end justify-center sm:mt-8 sm:h-[68svh] lg:absolute lg:inset-x-0 lg:bottom-11 lg:mt-0 lg:h-[78svh]"
       >
         <img
@@ -106,12 +145,12 @@ export function HeroSection() {
 
       {/* Flanking left & right hero typography & controls */}
       <motion.div
-        initial={{ opacity: 0, y: reduce ? 0 : 10 }}
+        initial={{ opacity: 0, y: reduce ? 0 : 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
-          duration: reduce ? 0.2 : 0.26,
-          delay: reduce ? 0 : 0.06,
-          ease: EASE_OUT,
+          duration: reduce ? 0.3 : 0.62,
+          delay: reduce ? 0 : 0.36,
+          ease: SMOOTH_EASE,
         }}
         className="relative z-30 mx-auto w-full max-w-7xl px-5 pb-6 sm:px-8 lg:px-12 lg:pb-8"
       >
@@ -170,14 +209,23 @@ export function HeroSection() {
       </motion.div>
 
       {/* Bottom 1px vermilion rule + peek strip */}
-      <div className="relative z-30 border-t border-[#D6453A]/75 bg-[#070C17]/90">
+      <motion.div
+        initial={{ opacity: 0, y: reduce ? 0 : 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: reduce ? 0.25 : 0.5,
+          delay: reduce ? 0 : 0.48,
+          ease: SMOOTH_EASE,
+        }}
+        className="relative z-30 border-t border-[#D6453A]/75 bg-[#070C17]/90"
+      >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 py-3 text-xs text-[#A8B2C2] sm:px-8 lg:px-12">
           <span>Focus · Cloud Computing &amp; AI · Active Lab</span>
           <span className="font-mono text-[11px] text-[#7C8698]">
             Python · C · C++ · PostgreSQL · MySQL · MongoDB
           </span>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

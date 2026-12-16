@@ -71,7 +71,12 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#D6453A]/65 bg-[#0D1526]/92 backdrop-blur-md">
+    <motion.header
+      initial={{ opacity: 0, y: reduce ? 0 : -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduce ? 0.25 : 0.55, ease: [0.16, 1, 0.3, 1] }}
+      className="sticky top-0 z-50 border-b border-[#D6453A]/65 bg-[#0D1526]/92 backdrop-blur-md"
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
         <a
           href="#hero"
@@ -160,6 +165,6 @@ export function Navbar() {
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }
