@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Volume2, VolumeX, X } from 'lucide-react';
 import { EASE_OUT } from '../motion/tokens';
 
 const NAV_LINKS = [
@@ -41,7 +41,69 @@ function HankoSealIcon() {
 export function Navbar() {
   const [activeId, setActiveId] = useState<string>('hero');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const userPausedRef = useRef(false);
   const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.volume = 0.45;
+
+    const tryPlay = () => {
+      if (userPausedRef.current) return;
+      audio
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+          setIsMuted(audio.muted);
+        })
+        .catch(() => {
+          setIsPlaying(false);
+        });
+    };
+
+    tryPlay();
+
+    const handleFirstInteraction = () => {
+      if (userPausedRef.current) return;
+      if (audio.paused) {
+        tryPlay();
+      }
+      window.removeEventListener('pointerdown', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
+    };
+
+    window.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
+    window.addEventListener('keydown', handleFirstInteraction, { passive: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
+    };
+  }, []);
+
+  const handleToggleAudio = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isMuted || audio.paused) {
+      userPausedRef.current = false;
+      audio.muted = false;
+      setIsMuted(false);
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
+    } else {
+      userPausedRef.current = true;
+      audio.muted = true;
+      setIsMuted(true);
+    }
+  };
 
   useEffect(() => {
     const sections = ['hero', ...NAV_LINKS.map((link) => link.id)]
@@ -72,11 +134,23 @@ export function Navbar() {
 
   return (
     <motion.header
-      initial={{ opacity: 0, y: reduce ? 0 : -10 }}
+      initial={{ opacity: 0, y: reduce ? 0 : -12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: reduce ? 0.25 : 0.55, ease: [0.16, 1, 0.3, 1] }}
+      transition={{
+        duration: reduce ? 0.3 : 0.95,
+        delay: reduce ? 0 : 1.05,
+        ease: [0.19, 1, 0.22, 1],
+      }}
       className="sticky top-0 z-50 border-b border-[#D6453A]/65 bg-[#0D1526]/92 backdrop-blur-md"
     >
+      <audio
+        ref={audioRef}
+        src={`${import.meta.env.BASE_URL}assets/bg-music.mp3`}
+        loop
+        preload="auto"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+      />
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
         <a
           href="#hero"
@@ -115,19 +189,45 @@ export function Navbar() {
           })}
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="yozakura-btn-secondary inline-flex h-9 w-9 items-center justify-center md:hidden"
-        >
-          {mobileOpen ? (
-            <X className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <Menu className="h-4 w-4" aria-hidden="true" />
-          )}
-        </button>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handleToggleAudio}
+            aria-pressed={!isMuted && isPlaying}
+            aria-label={
+              isMuted || !isPlaying
+                ? 'Unmute background music'
+                : 'Mute background music'
+            }
+            className="yozakura-btn-secondary inline-flex h-9 items-center gap-2 px-3 text-xs font-medium"
+          >
+            {isMuted || !isPlaying ? (
+              <>
+                <VolumeX className="h-3.5 w-3.5 text-[#A8B2C2]" aria-hidden="true" />
+                <span className="hidden sm:inline text-[#A8B2C2]">Muted</span>
+              </>
+            ) : (
+              <>
+                <Volume2 className="h-3.5 w-3.5 text-[#F7D4DE]" aria-hidden="true" />
+                <span className="hidden sm:inline text-[#F7D4DE]">Sound On</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="yozakura-btn-secondary inline-flex h-9 w-9 items-center justify-center md:hidden"
+          >
+            {mobileOpen ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>

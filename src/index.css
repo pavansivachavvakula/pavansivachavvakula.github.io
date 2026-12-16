@@ -7,7 +7,7 @@
 }
 
 :root {
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
   --yozakura-sky: #09101e;
   --yozakura-lacquer: #11192a;
   --yozakura-ivory: #f4efe6;
@@ -41,8 +41,22 @@
 @layer components {
   .yozakura-sky-bg {
     background:
-      radial-gradient(circle at 50% 34%, rgba(30, 48, 82, 0.42) 0%, transparent 58%),
+      radial-gradient(circle at 50% 28%, rgba(247, 212, 222, 0.08) 0%, rgba(30, 48, 82, 0.36) 36%, transparent 66%),
       linear-gradient(180deg, #0d1526 0%, #09101e 65%, #070c17 100%);
+  }
+
+  .yozakura-moon-glow {
+    background: radial-gradient(
+      circle,
+      rgba(247, 212, 222, 0.14) 0%,
+      rgba(244, 239, 230, 0.05) 38%,
+      transparent 70%
+    );
+  }
+
+  .jp-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
   }
 
   .lacquer-panel {
@@ -50,8 +64,9 @@
     border: 1px solid rgba(244, 239, 230, 0.12);
     border-radius: 12px;
     transition:
-      border-color 180ms var(--ease-out),
-      background-color 180ms var(--ease-out);
+      border-color 260ms var(--ease-out),
+      background-color 260ms var(--ease-out),
+      transform 260ms var(--ease-out);
   }
 
   .yozakura-btn-primary {
@@ -59,8 +74,8 @@
     color: #fffaf7;
     border-radius: 6px;
     transition:
-      background-color 160ms var(--ease-out),
-      transform 160ms var(--ease-out);
+      background-color 220ms var(--ease-out),
+      transform 220ms var(--ease-out);
   }
 
   .yozakura-btn-primary:active {
@@ -73,9 +88,9 @@
     color: var(--yozakura-ivory);
     border-radius: 6px;
     transition:
-      border-color 160ms var(--ease-out),
-      background-color 160ms var(--ease-out),
-      transform 160ms var(--ease-out);
+      border-color 220ms var(--ease-out),
+      background-color 220ms var(--ease-out),
+      transform 220ms var(--ease-out);
   }
 
   .yozakura-btn-secondary:active {
@@ -85,13 +100,13 @@
   .yozakura-link {
     text-underline-offset: 4px;
     transition:
-      color 160ms var(--ease-out),
-      text-decoration-color 160ms var(--ease-out);
+      color 220ms var(--ease-out),
+      text-decoration-color 220ms var(--ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .lacquer-panel:hover {
-      border-color: rgba(247, 212, 222, 0.28);
+      border-color: rgba(247, 212, 222, 0.3);
     }
 
     .yozakura-btn-primary:hover {
@@ -109,26 +124,32 @@
   }
 }
 
-/* Gentle drifting sakura petal animation */
+/* Fluid curved drifting sakura petals */
 @keyframes petalDrift {
   0% {
     opacity: 0;
-    transform: translate3d(0, -12px, 0) rotate(0deg);
+    transform: translate3d(0, -16px, 0) rotate(0deg);
   }
-  15% {
+  18% {
     opacity: 0.72;
+    transform: translate3d(18px, 65px, 0) rotate(40deg);
   }
-  85% {
-    opacity: 0.55;
+  50% {
+    opacity: 0.65;
+    transform: translate3d(-12px, 180px, 0) rotate(95deg);
+  }
+  82% {
+    opacity: 0.45;
+    transform: translate3d(28px, 295px, 0) rotate(145deg);
   }
   100% {
     opacity: 0;
-    transform: translate3d(48px, 340px, 0) rotate(140deg);
+    transform: translate3d(44px, 370px, 0) rotate(185deg);
   }
 }
 
 .sakura-petal {
-  animation: petalDrift var(--petal-duration, 11s) linear var(--petal-delay, 0s) infinite;
+  animation: petalDrift var(--petal-duration, 12s) ease-in-out var(--petal-delay, 0s) infinite;
 }
 
 ::-webkit-scrollbar {

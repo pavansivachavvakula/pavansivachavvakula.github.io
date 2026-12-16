@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Check, Copy, Mail } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import { EASE_OUT } from '../motion/tokens';
 
 export function ContactFooter() {
   const { profile } = portfolioData;
@@ -32,10 +31,10 @@ export function ContactFooter() {
     <footer id="contact" className="scroll-mt-20 bg-[#070C17] pt-20 pb-12 sm:pt-24">
       <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
         <motion.div
-          initial={{ opacity: 0, y: reduce ? 0 : 10 }}
+          initial={{ opacity: 0, y: reduce ? 0 : 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: reduce ? 0.2 : 0.22, ease: EASE_OUT }}
+          transition={{ duration: reduce ? 0.3 : 0.72, ease: [0.19, 1, 0.22, 1] }}
           className="lg:col-span-6"
         >
           <h2
@@ -44,6 +43,15 @@ export function ContactFooter() {
           >
             Open to internships and collaborative engineering work.
           </h2>
+          <div className="mt-4 flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-px w-6 bg-[#D6453A]" />
+            <span
+              className="text-xs tracking-[0.28em] text-[#F7D4DE]/75"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              連絡
+            </span>
+          </div>
         </motion.div>
 
         <div className="flex flex-col justify-between gap-8 lg:col-span-5 lg:col-start-8">

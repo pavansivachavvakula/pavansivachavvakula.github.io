@@ -1,22 +1,35 @@
+import { motion, useReducedMotion } from 'motion/react';
 import { portfolioData } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 
+const EXPO_EASE = [0.19, 1, 0.22, 1] as const;
+
 export function ActiveLabSection() {
+  const reduce = useReducedMotion();
+
   return (
     <section
       id="lab"
       className="scroll-mt-20 border-b border-white/10 bg-[#0B1324] py-20 sm:py-24"
     >
       <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
-        <SectionHeader title="Active Lab" />
+        <SectionHeader title="Active Lab" japanese="研究室" />
 
         <div className="space-y-4 lg:col-span-9">
-          {portfolioData.labProjects.map((project) => {
+          {portfolioData.labProjects.map((project, idx) => {
             const isInProgress = project.status === 'In Progress';
 
             return (
-              <article
+              <motion.article
                 key={project.id}
+                initial={{ opacity: 0, y: reduce ? 0 : 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{
+                  duration: reduce ? 0.3 : 0.68,
+                  delay: reduce ? 0 : idx * 0.07,
+                  ease: EXPO_EASE,
+                }}
                 className="lacquer-panel grid gap-4 p-6 sm:grid-cols-9"
               >
                 <div className="sm:col-span-6">
@@ -52,7 +65,7 @@ export function ActiveLabSection() {
                     ))}
                   </div>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>

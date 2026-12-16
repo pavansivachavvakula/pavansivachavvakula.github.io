@@ -8,7 +8,7 @@ export function EducationSection() {
       className="scroll-mt-20 border-b border-white/10 bg-[#09101E] py-20 sm:py-24"
     >
       <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
-        <SectionHeader title="Education" />
+        <SectionHeader title="Education" japanese="学歴" />
 
         <div className="border-b border-white/10 lg:col-span-9">
           {portfolioData.education.map((edu, index) => (
