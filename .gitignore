@@ -10,3 +10,10 @@ dist/
 
 # Personal source documents
 Pavan Siva CV.docx
+
+# Impeccable local build/mock caches
+.impeccable/mocks/
+.impeccable/build/
+.impeccable/review/
+.impeccable/*.json
+.impeccable/brief-body.md

@@ -5,51 +5,56 @@ export function ActiveLabSection() {
   return (
     <section
       id="lab"
-      className="relative overflow-hidden border-b border-white/12 bg-black py-20 sm:py-28"
+      className="scroll-mt-20 border-b border-white/10 bg-[#0B1324] py-20 sm:py-24"
     >
-      <div className="mx-auto grid max-w-[1400px] grid-cols-4 gap-x-5 gap-y-10 px-5 sm:px-8 md:grid-cols-12 lg:gap-x-6 lg:px-12">
-        <SectionHeader index="04 / Active Lab" title="In Pipeline" />
+      <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+        <SectionHeader title="Active Lab" />
 
-        <div className="relative col-span-4 md:col-span-8 md:col-start-5">
-          {/* Subtle neutral ambient glow behind glass panels */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 h-64 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.04] blur-[100px]"
-          />
+        <div className="space-y-4 lg:col-span-9">
+          {portfolioData.labProjects.map((project) => {
+            const isInProgress = project.status === 'In Progress';
 
-          <div className="relative space-y-4">
-            {portfolioData.labProjects.map((project) => (
+            return (
               <article
                 key={project.id}
-                className="smoky-glass grid grid-cols-4 gap-x-5 gap-y-3 p-6 sm:p-7 md:grid-cols-8"
+                className="lacquer-panel grid gap-4 p-6 sm:grid-cols-9"
               >
-                <div className="col-span-4 md:col-span-5">
-                  <div className="mb-2 flex items-center gap-4">
-                    <span className="type-index">{project.pipelineId}</span>
-                    <span className="type-index text-[#D4D4D4]">
-                      {project.domain}
-                    </span>
+                <div className="sm:col-span-6">
+                  <div className="mb-1.5 flex items-center gap-3 font-mono text-xs text-[#7C8698]">
+                    <span>{project.pipelineId}</span>
+                    <span>·</span>
+                    <span className="text-[#A8B2C2]">{project.domain}</span>
                   </div>
 
-                  <h3 className="type-subhead text-lg text-[#F5F5F2]">
+                  <h3 className="text-lg font-semibold text-[#F4EFE6]">
                     {project.title}
                   </h3>
 
-                  <p className="type-prose mt-2 text-sm">{project.summary}</p>
+                  <p className="mt-2 max-w-[62ch] text-pretty text-sm leading-relaxed text-[#A8B2C2]">
+                    {project.summary}
+                  </p>
                 </div>
 
-                <div className="col-span-4 flex flex-col items-start justify-between gap-3 md:col-span-3 md:items-end md:text-right">
-                  <span className="type-index text-[#F5F5F2]">
+                <div className="flex flex-col items-start justify-between gap-2 sm:col-span-3 sm:items-end sm:text-right">
+                  <span
+                    className={`font-mono text-xs font-medium ${
+                      isInProgress ? 'text-[#F7D4DE]' : 'text-[#A8B2C2]'
+                    }`}
+                  >
                     {project.status}
                   </span>
 
-                  <p className="type-index text-[#737373]">
-                    {project.plannedStack.join(' / ')}
-                  </p>
+                  <div className="flex flex-wrap gap-x-2.5 gap-y-1 font-mono text-xs text-[#7C8698] sm:justify-end">
+                    {project.plannedStack.map((tech) => (
+                      <span key={tech} className="whitespace-nowrap">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </article>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

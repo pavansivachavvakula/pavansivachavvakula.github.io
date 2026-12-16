@@ -5,34 +5,36 @@ export function EducationSection() {
   return (
     <section
       id="education"
-      className="border-b border-white/12 bg-black py-20 sm:py-28"
+      className="scroll-mt-20 border-b border-white/10 bg-[#09101E] py-20 sm:py-24"
     >
-      <div className="mx-auto grid max-w-[1400px] grid-cols-4 gap-x-5 gap-y-10 px-5 sm:px-8 md:grid-cols-12 lg:gap-x-6 lg:px-12">
-        <SectionHeader index="05 / Education" title="Academic Record" />
+      <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+        <SectionHeader title="Education" />
 
-        <div className="col-span-4 border-b border-white/12 md:col-span-8 md:col-start-5">
-          {portfolioData.education.map((edu) => (
+        <div className="border-b border-white/10 lg:col-span-9">
+          {portfolioData.education.map((edu, index) => (
             <article
               key={edu.id}
-              className="grid grid-cols-4 gap-x-5 gap-y-3 border-t border-white/12 py-7 md:grid-cols-8"
+              className="grid gap-3 border-t border-white/10 py-6 sm:grid-cols-9"
             >
-              <div className="col-span-4 md:col-span-5">
-                <h3 className="type-subhead text-lg text-[#F5F5F2]">
-                  {edu.institution}
-                </h3>
-                <p className="type-prose mt-1.5 text-sm text-[#D4D4D4]">
-                  {edu.degree}
-                </p>
+              <div className="flex items-start gap-3 sm:col-span-6">
+                <span
+                  aria-hidden="true"
+                  className={`mt-2 h-2 w-2 shrink-0 ${
+                    index === 0 ? 'bg-[#D6453A]' : 'bg-[#7C8698]'
+                  }`}
+                />
+                <div>
+                  <h3 className="text-lg font-semibold text-[#F4EFE6]">
+                    {edu.institution}
+                  </h3>
+                  <p className="mt-1 text-sm text-[#A8B2C2]">{edu.degree}</p>
+                </div>
               </div>
 
-              <div className="col-span-4 flex flex-col items-start gap-1.5 md:col-span-3 md:items-end md:text-right">
-                <span className="type-index text-[#F5F5F2]">{edu.period}</span>
-                <span className="type-index text-[#A3A3A3]">
-                  {edu.statusOrGrade}
-                </span>
-                {edu.score && (
-                  <span className="type-index text-[#737373]">{edu.score}</span>
-                )}
+              <div className="flex flex-col items-start gap-1 font-mono text-xs tabular-nums sm:col-span-3 sm:items-end sm:text-right">
+                <span className="text-[#F4EFE6]">{edu.period}</span>
+                <span className="text-[#A8B2C2]">{edu.statusOrGrade}</span>
+                {edu.score && <span className="text-[#7C8698]">{edu.score}</span>}
               </div>
             </article>
           ))}

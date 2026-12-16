@@ -1,173 +1,152 @@
 @import "tailwindcss";
 
 @theme {
-  --font-monument: "Syne", sans-serif;
-  --font-editorial: "Instrument Serif", Georgia, serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Noto Serif JP", Georgia, serif;
+  --font-sans: "Albert Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --yozakura-sky: #09101e;
+  --yozakura-lacquer: #11192a;
+  --yozakura-ivory: #f4efe6;
+  --yozakura-muted: #a8b2c2;
+  --yozakura-sakura: #f7d4de;
+  --yozakura-vermilion: #d6453a;
 }
 
 @layer base {
   html,
   body {
-    background-color: #000000;
-    color: #f5f5f2;
+    background-color: var(--yozakura-sky);
+    color: var(--yozakura-ivory);
     font-family: var(--font-sans);
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.75rem;
+    caret-color: var(--yozakura-vermilion);
   }
 
   ::selection {
-    background-color: #f5f5f2;
-    color: #000000;
+    background-color: rgba(214, 69, 58, 0.35);
+    color: var(--yozakura-ivory);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--yozakura-sakura);
+    outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* Five characterful typographic styles */
-  .type-monument {
-    font-family: var(--font-monument);
-    font-weight: 800;
-    line-height: 0.86;
-    letter-spacing: -0.045em;
-    text-transform: uppercase;
+  .yozakura-sky-bg {
+    background:
+      radial-gradient(circle at 50% 34%, rgba(30, 48, 82, 0.42) 0%, transparent 58%),
+      linear-gradient(180deg, #0d1526 0%, #09101e 65%, #070c17 100%);
   }
 
-  .type-editorial {
-    font-family: var(--font-editorial);
-    font-weight: 400;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-  }
-
-  .type-subhead {
-    font-family: var(--font-monument);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-  }
-
-  .type-prose {
-    font-family: var(--font-sans);
-    font-weight: 400;
-    line-height: 1.65;
-    color: #a3a3a3;
-  }
-
-  .type-index {
-    font-family: var(--font-mono);
-    font-weight: 400;
-    font-size: 0.72rem;
-    line-height: 1.4;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #737373;
-  }
-
-  /* Tactile UI buttons & links with --ease-out and pointer-gated hover */
-  .editorial-btn {
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 6px;
-    background-color: rgba(0, 0, 0, 0.7);
-    color: #f5f5f2;
+  .lacquer-panel {
+    background-color: var(--yozakura-lacquer);
+    border: 1px solid rgba(244, 239, 230, 0.12);
+    border-radius: 12px;
     transition:
-      color 160ms var(--ease-out),
+      border-color 180ms var(--ease-out),
+      background-color 180ms var(--ease-out);
+  }
+
+  .yozakura-btn-primary {
+    background-color: var(--yozakura-vermilion);
+    color: #fffaf7;
+    border-radius: 6px;
+    transition:
       background-color 160ms var(--ease-out),
-      border-color 160ms var(--ease-out),
       transform 160ms var(--ease-out);
   }
 
-  .editorial-btn:active {
+  .yozakura-btn-primary:active {
     transform: scale(0.97);
   }
 
-  .editorial-btn-accent {
+  .yozakura-btn-secondary {
+    background-color: rgba(17, 25, 42, 0.9);
+    border: 1px solid rgba(168, 178, 194, 0.32);
+    color: var(--yozakura-ivory);
     border-radius: 6px;
-    background-color: #e86238;
-    color: #000000;
     transition:
-      opacity 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      background-color 160ms var(--ease-out),
       transform 160ms var(--ease-out);
   }
 
-  .editorial-btn-accent:active {
+  .yozakura-btn-secondary:active {
     transform: scale(0.97);
   }
 
-  .editorial-link {
+  .yozakura-link {
+    text-underline-offset: 4px;
     transition:
       color 160ms var(--ease-out),
       text-decoration-color 160ms var(--ease-out);
   }
 
-  .smoky-glass {
-    border-radius: 12px;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.045) 0%,
-      rgba(255, 255, 255, 0.015) 100%
-    );
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(16px);
-    transition: border-color 160ms var(--ease-out);
-  }
-
   @media (hover: hover) and (pointer: fine) {
-    .smoky-glass:hover {
-      border-color: rgba(255, 255, 255, 0.28);
+    .lacquer-panel:hover {
+      border-color: rgba(247, 212, 222, 0.28);
     }
 
-    .editorial-btn:hover {
-      border-color: #ffffff;
-      background-color: #ffffff;
-      color: #000000;
+    .yozakura-btn-primary:hover {
+      background-color: #e25348;
     }
 
-    .editorial-btn-accent:hover {
-      opacity: 0.9;
+    .yozakura-btn-secondary:hover {
+      border-color: rgba(247, 212, 222, 0.65);
+      background-color: rgba(24, 35, 58, 0.95);
     }
 
-    .editorial-link:hover {
-      color: #ffffff;
-      text-decoration-color: #ffffff;
+    .yozakura-link:hover {
+      color: var(--yozakura-sakura);
     }
   }
 }
 
-.hero-title-glow {
-  text-shadow:
-    0 0 42px rgba(255, 255, 255, 0.28),
-    0 0 110px rgba(255, 255, 255, 0.16);
+/* Gentle drifting sakura petal animation */
+@keyframes petalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) rotate(0deg);
+  }
+  15% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(48px, 340px, 0) rotate(140deg);
+  }
 }
 
-.hero-head-halo {
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.2) 0%,
-    rgba(255, 255, 255, 0.06) 40%,
-    transparent 70%
-  );
+.sakura-petal {
+  animation: petalDrift var(--petal-duration, 11s) linear var(--petal-delay, 0s) infinite;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #070c17;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #262626;
+  background: rgba(168, 178, 194, 0.26);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #404040;
+  background: rgba(247, 212, 222, 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -175,8 +154,13 @@
     scroll-behavior: auto;
   }
 
-  .editorial-btn:active,
-  .editorial-btn-accent:active {
+  .sakura-petal {
+    animation: none;
+    opacity: 0.35;
+  }
+
+  .yozakura-btn-primary:active,
+  .yozakura-btn-secondary:active {
     transform: none;
   }
 }

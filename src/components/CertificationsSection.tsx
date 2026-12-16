@@ -12,87 +12,102 @@ export function CertificationsSection() {
   return (
     <section
       id="certifications"
-      className="border-b border-white/12 bg-black py-20 sm:py-28"
+      className="scroll-mt-20 border-b border-white/10 bg-[#09101E] py-20 sm:py-24"
     >
-      <div className="mx-auto grid max-w-[1400px] grid-cols-4 gap-x-5 gap-y-10 px-5 sm:px-8 md:grid-cols-12 lg:gap-x-6 lg:px-12">
-        <SectionHeader index="03 / Credentials" title="Certifications" />
+      <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+        <SectionHeader title="Credentials" />
 
-        <div className="col-span-4 md:col-span-8 md:col-start-5">
-          <div className="border-b border-white/12">
-            {portfolioData.certifications.map((cert) => (
+        <div className="border-b border-white/10 lg:col-span-9">
+          {portfolioData.certifications.map((cert) => {
+            const isSelected = selectedPlaceholder?.id === cert.id;
+
+            return (
               <article
                 key={cert.id}
-                className="grid grid-cols-4 gap-x-5 gap-y-3 border-t border-white/12 py-7 md:grid-cols-8"
+                className="border-t border-white/10 py-6"
               >
-                <div className="col-span-4 md:col-span-5">
-                  <h3 className="type-subhead text-lg text-[#F5F5F2]">
-                    {cert.title}
-                  </h3>
-                  <p className="type-index mt-1.5 text-[#A3A3A3]">{cert.issuer}</p>
-                  <p className="type-prose mt-3 text-sm">{cert.description}</p>
-                </div>
+                <div className="grid gap-4 sm:grid-cols-9">
+                  <div className="sm:col-span-6">
+                    <h3 className="text-lg font-semibold text-[#F4EFE6]">
+                      {cert.title}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-[#F7D4DE]/90">
+                      {cert.issuer}
+                    </p>
+                    <p className="mt-2.5 max-w-[62ch] text-pretty text-sm leading-relaxed text-[#A8B2C2]">
+                      {cert.description}
+                    </p>
+                  </div>
 
-                <div className="col-span-4 flex flex-col items-start justify-between gap-3 md:col-span-3 md:items-end md:text-right">
-                  <span className="type-index">{cert.date}</span>
-
-                  {cert.certNo && (
-                    <span className="type-index text-[#D4D4D4]">
-                      No. {cert.certNo}
+                  <div className="flex flex-col items-start justify-between gap-2.5 sm:col-span-3 sm:items-end sm:text-right">
+                    <span className="font-mono text-xs tabular-nums text-[#A8B2C2]">
+                      {cert.date}
                     </span>
-                  )}
 
-                  {cert.hasVerifyPlaceholder && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedPlaceholder(cert)}
-                      className="type-index editorial-btn px-3 py-1.5"
+                    {cert.certNo && (
+                      <span className="font-mono text-xs text-[#F4EFE6]">
+                        Cert. No: {cert.certNo}
+                      </span>
+                    )}
+
+                    {cert.hasVerifyPlaceholder && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedPlaceholder(isSelected ? null : cert)
+                        }
+                        className="yozakura-btn-secondary px-3.5 py-1.5 font-mono text-xs font-medium"
+                      >
+                        {isSelected ? 'Close' : 'Verify'}
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <AnimatePresence>
+                  {isSelected && (
+                    <motion.div
+                      key={cert.id}
+                      initial={{ opacity: 0, scale: reduce ? 1 : 0.96 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: reduce ? 1 : 0.96 }}
+                      transition={{ duration: 0.18, ease: EASE_OUT }}
+                      style={{ transformOrigin: 'top left' }}
+                      role="status"
+                      aria-live="polite"
+                      className="lacquer-panel mt-4 flex items-start justify-between gap-4 p-4 sm:p-5"
                     >
-                      Verify
-                    </button>
+                      <div>
+                        <p className="text-sm font-semibold text-[#F4EFE6]">
+                          Verification Placeholder — {cert.title}
+                        </p>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#A8B2C2]">
+                          Issued by {cert.issuer} on {cert.date}. Add your
+                          official link to{' '}
+                          <code className="font-mono text-[#F7D4DE]">
+                            verifyUrl
+                          </code>{' '}
+                          in{' '}
+                          <code className="font-mono text-[#F7D4DE]">
+                            src/data/portfolioData.ts
+                          </code>
+                          .
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPlaceholder(null)}
+                        className="yozakura-btn-secondary shrink-0 px-3 py-1 font-mono text-xs"
+                      >
+                        Close
+                      </button>
+                    </motion.div>
                   )}
-                </div>
+                </AnimatePresence>
               </article>
-            ))}
-          </div>
-
-          <AnimatePresence>
-            {selectedPlaceholder && (
-              <motion.div
-                key={selectedPlaceholder.id}
-                initial={{ opacity: 0, scale: reduce ? 1 : 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: reduce ? 1 : 0.96 }}
-                transition={{ duration: 0.18, ease: EASE_OUT }}
-                style={{ transformOrigin: 'top left' }}
-                role="status"
-                aria-live="polite"
-                className="smoky-glass mt-6 flex items-start justify-between gap-4 p-5"
-              >
-                <div>
-                  <p className="type-subhead text-sm text-[#F5F5F2]">
-                    Verification Placeholder — {selectedPlaceholder.title}
-                  </p>
-                  <p className="type-prose mt-1.5 text-xs">
-                    Issued by {selectedPlaceholder.issuer} on{' '}
-                    {selectedPlaceholder.date}. Add your official link to{' '}
-                    <code className="font-mono text-[#F5F5F2]">verifyUrl</code> in{' '}
-                    <code className="font-mono text-[#F5F5F2]">
-                      src/data/portfolioData.ts
-                    </code>
-                    .
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedPlaceholder(null)}
-                  className="type-index editorial-btn shrink-0 px-2.5 py-1"
-                >
-                  Close
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
+            );
+          })}
         </div>
       </div>
     </section>

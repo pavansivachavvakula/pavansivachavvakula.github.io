@@ -11,7 +11,7 @@ import { SkillsMatrixSection } from './components/SkillsMatrixSection';
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-black text-[#F5F5F2]">
+      <div className="min-h-screen bg-[#09101E] text-[#F4EFE6]">
         <Navbar />
         <main>
           <HeroSection />
